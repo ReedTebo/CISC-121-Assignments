@@ -1,0 +1,42 @@
+
+def solution(A, B, C):
+    M = len(C)
+    max_pos = max(max(B), max(C))
+
+    low = 1
+    high = M
+    result = -1
+    # Binary Search
+    while low <= high:
+        mid = (low + high) // 2
+        # Mark positions of the first mid nails
+        nails = [0] * (max_pos + 1)
+        for i in range(mid):
+            nails[C[i]] = 1
+        # Build Sums
+        for i in range(1, max_pos + 1):
+            nails[i] += nails[i - 1]
+
+        # Check if all planks  have a nail
+        all_nailed = True
+
+        for i in range(len(A)):
+            left = A[i]
+            right = B[i]
+            nails_in_plank = nails[right] - nails[left - 1]
+            if nails_in_plank == 0:
+                all_nailed = False
+                break
+        if all_nailed:
+            result = mid
+            high = mid - 1
+        else:
+            low = mid + 1
+    return result
+
+# Test Code
+A = [1, 4, 5, 8]
+B = [4, 5, 9, 10]
+C = [4, 6, 7, 10, 2]
+
+print(solution(A, B, C))
