@@ -1,0 +1,26 @@
+
+def solution(K, M, A):
+    # Create the low and high variables
+    low = max(A)
+    high = sum(A)
+
+    # binary search
+    while low <= high:
+        mid = (low + high) // 2
+        blocks = 1
+        current_sum = 0
+        for num in A:
+            if current_sum + num > mid:
+                blocks += 1
+                current_sum = num
+            else:
+                current_sum += num
+        if blocks <= K:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return low
+# Test code
+A = [2, 1, 5, 1, 2, 2, 2]
+print(solution(3, 5, A))
