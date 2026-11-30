@@ -1,0 +1,19 @@
+
+def solution(A):
+    A.sort()
+    N = len(A)
+    count = 0
+
+    for i in range(N - 2):
+        k = i + 2
+        for j in range(i + 1, N - 1):
+            # Find the largest possible third side
+            while k < N and A[i] + A[j] > A[k]:
+                k += 1
+            # Count all of the valid triangles
+            count += k - j - 1
+    return count
+
+# Test Code
+A = [10, 2, 5, 1, 8, 12]
+print(solution(A))
