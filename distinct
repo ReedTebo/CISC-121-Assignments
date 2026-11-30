@@ -1,0 +1,13 @@
+
+def solution(A):
+    # Make a set
+    distinct = set()
+    # Add nums to set (won't add duplicates)
+    for num in A:
+        distinct.add(num)
+    # Return length of set
+    return len(distinct)
+
+# Test Code
+A = [1, 2, 4, 4, 1, 9]
+print(solution(A))
