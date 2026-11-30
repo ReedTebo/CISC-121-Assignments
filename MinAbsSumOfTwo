@@ -1,0 +1,22 @@
+
+def solution(A):
+    A.sort() # Sorts A
+    left = 0
+    right = len(A) - 1
+    min_sum = float('inf')
+
+    while left <= right:
+        current_sum = A[left] + A[right]
+        # Update min sum to the min of itself or the absolute value of current_sum
+        min_sum = min(min_sum, abs(current_sum))
+        if current_sum < 0:
+            left += 1
+        elif current_sum > 0:
+            right -= 1
+        else:
+            return 0
+    return min_sum
+
+# Test Code
+A = [1, 4, -3]
+print(solution(A))
